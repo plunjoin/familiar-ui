@@ -11,9 +11,6 @@ importers:
       '@paper-design/shaders':
         specifier: ^0.0.80
         version: 0.0.80
-      familiar-vue:
-        specifier: file:F:/project/john/components/familiar-ui/.tmp-pack/familiar-vue-0.3.1.tgz
-        version: file:.tmp-pack/familiar-vue-0.3.1.tgz(@paper-design/shaders@0.0.80)(three@0.149.0)(vue@3.5.45(typescript@5.9.3))
       three:
         specifier: ^0.149.0
         version: 0.149.0
@@ -36,21 +33,6 @@ importers:
       vue-tsc:
         specifier: ^3.0.0
         version: 3.3.14(typescript@5.9.3)
-
-  .tmp-consumer:
-    dependencies:
-      '@paper-design/shaders':
-        specifier: ^0.0.80
-        version: 0.0.80
-      familiar-vue:
-        specifier: file:F:/project/john/components/familiar-ui/.tmp-pack/familiar-vue-0.3.1.tgz
-        version: file:.tmp-pack/familiar-vue-0.3.1.tgz(@paper-design/shaders@0.0.80)(three@0.149.0)(vue@3.5.45(typescript@5.9.3))
-      three:
-        specifier: ^0.149.0
-        version: 0.149.0
-      vue:
-        specifier: ^3.5.45
-        version: 3.5.45(typescript@5.9.3)
 
   packages/library:
     dependencies:
@@ -476,19 +458,6 @@ packages:
 
   estree-walker@2.0.2:
     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
-
-  familiar-vue@file:.tmp-pack/familiar-vue-0.3.1.tgz:
-    resolution: {integrity: sha512-zSk4XL5GeFmJ3NS6JeYSGcMXGxibj5nJZOZOSQwhD9TDuW9QPdJv26dbLsfL4L5q8aw+JVPdOfj7HKHdWqLkQw==, tarball: file:.tmp-pack/familiar-vue-0.3.1.tgz}
-    version: 0.3.1
-    peerDependencies:
-      '@paper-design/shaders': ^0.0.80
-      three: ^0.149.0
-      vue: ^3.5.0
-    peerDependenciesMeta:
-      '@paper-design/shaders':
-        optional: true
-      three:
-        optional: true
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -935,13 +904,6 @@ snapshots:
       '@esbuild/win32-x64': 0.28.2
 
   estree-walker@2.0.2: {}
-
-  familiar-vue@file:.tmp-pack/familiar-vue-0.3.1.tgz(@paper-design/shaders@0.0.80)(three@0.149.0)(vue@3.5.45(typescript@5.9.3)):
-    dependencies:
-      vue: 3.5.45(typescript@5.9.3)
-    optionalDependencies:
-      '@paper-design/shaders': 0.0.80
-      three: 0.149.0
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:

@@ -7,3 +7,4 @@ packages/library/dist/
 packages/library/*.tsbuildinfo
 release/
 .tmp-registry-check/
+verification/

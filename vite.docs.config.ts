@@ -8,6 +8,7 @@ const docsRoot = resolve(projectRoot, 'apps/docs')
 const libraryRoot = resolve(projectRoot, 'packages/library')
 
 export default defineConfig({
+  base: './',
   root: docsRoot,
   plugins: [vue()],
   resolve: {
@@ -19,7 +20,6 @@ export default defineConfig({
   build: {
     outDir: resolve(projectRoot, 'dist'),
     emptyOutDir: true,
-    base: './',
   },
   server: {
     host: '127.0.0.1',

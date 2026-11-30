@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.tmp-pack/
+.tmp-consumer/
+verification/
+packages/library/dist/
+packages/library/*.tsbuildinfo
+release/
+.tmp-registry-check/

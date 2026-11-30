@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-type="software" data-radius="sharp" data-motion="quiet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content="Familiar Vue — expressive Vue 3 canvas, SVG and WebGL components with live examples and API docs." />
+    <meta name="color-scheme" content="dark light" />
+    <title>Components · Familiar Vue</title>
+    <script>
+      // Resolve the theme before first paint so light-mode visitors never
+      // see a dark flash while the app mounts.
+      try {
+        var saved = localStorage.getItem('familiar-vue-theme')
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

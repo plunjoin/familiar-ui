@@ -1,0 +1,16 @@
+Familiar Vue
+============
+
+This package contains Vue 3 ports of components from Libraries.dev by Jakub Antalik:
+
+- bot-avatars — MIT
+- liquid-gooey — MIT
+- img-fx — MIT
+- metal-fx — MIT
+- thinking-orbs — MIT
+
+Upstream project: https://github.com
+
+The MetalFx shader imports `liquidMetalFragmentShader` from
+`@paper-design/shaders`, which is licensed under Apache-2.0 by Paper Design.
+Its license and notices remain with that dependency.

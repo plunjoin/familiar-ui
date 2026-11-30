@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "familiar-vue": ["./packages/library/src/index.ts"],
+      "familiar-vue/text-stream": ["./packages/library/src/blocks/text-stream/index.ts"],
+      "familiar-vue/bots": ["./packages/library/src/blocks/bots/index.ts"],
+      "familiar-vue/cards": ["./packages/library/src/blocks/cards/index.ts"],
+      "familiar-vue/copy-field": ["./packages/library/src/blocks/copy-field/index.ts"],
+      "familiar-vue/gallery": ["./packages/library/src/blocks/gallery/index.ts"],
+      "familiar-vue/gooey": ["./packages/library/src/blocks/gooey/index.ts"],
+      "familiar-vue/image": ["./packages/library/src/blocks/image/index.ts"],
+      "familiar-vue/inputs": ["./packages/library/src/blocks/inputs/index.ts"],
+      "familiar-vue/jelly": ["./packages/library/src/blocks/jelly/index.ts"],
+      "familiar-vue/message-actions": ["./packages/library/src/blocks/message-actions/index.ts"],
+      "familiar-vue/metal": ["./packages/library/src/blocks/metal/index.ts"],
+      "familiar-vue/navigation": ["./packages/library/src/blocks/navigation/index.ts"],
+      "familiar-vue/orbs": ["./packages/library/src/blocks/orbs/index.ts"],
+      "familiar-vue/panels": ["./packages/library/src/blocks/panels/index.ts"],
+      "familiar-vue/sliders": ["./packages/library/src/blocks/sliders/index.ts"],
+      "familiar-vue/theme-reveal": ["./packages/library/src/blocks/theme-reveal/index.ts"],
+      "familiar-vue/toast-stack": ["./packages/library/src/blocks/toast-stack/index.ts"],
+      "familiar-vue/loading": ["./packages/library/src/blocks/loading/index.ts"],
+      "familiar-vue/dialog": ["./packages/library/src/blocks/dialog/index.ts"],
+      "familiar-vue/select": ["./packages/library/src/blocks/select/index.ts"],
+      "familiar-vue/tooltip": ["./packages/library/src/blocks/tooltip/index.ts"]
+    }
+  },
+  "include": [
+    "apps/docs/src/**/*.ts",
+    "apps/docs/src/**/*.vue",
+    "packages/library/src/**/*.ts",
+    "packages/library/src/**/*.vue"
+  ]
+}

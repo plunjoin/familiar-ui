@@ -1,0 +1,173 @@
+{
+  "name": "familiar-vue",
+  "version": "0.3.1",
+  "description": "Vue 3 ports of expressive canvas, SVG and WebGL interface components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "plunjoin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plunjoin/familiar-ui.git"
+  },
+  "homepage": "https://plunjoin.github.io/familiar-ui/",
+  "bugs": {
+    "url": "https://github.com/plunjoin/familiar-ui/issues"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./bots": {
+      "types": "./dist/bots.d.ts",
+      "import": "./dist/bots.js",
+      "require": "./dist/bots.cjs"
+    },
+    "./cards": {
+      "types": "./dist/cards.d.ts",
+      "import": "./dist/cards.js",
+      "require": "./dist/cards.cjs"
+    },
+    "./copy-field": {
+      "types": "./dist/copy-field.d.ts",
+      "import": "./dist/copy-field.js",
+      "require": "./dist/copy-field.cjs"
+    },
+    "./gallery": {
+      "types": "./dist/gallery.d.ts",
+      "import": "./dist/gallery.js",
+      "require": "./dist/gallery.cjs"
+    },
+    "./gooey": {
+      "types": "./dist/gooey.d.ts",
+      "import": "./dist/gooey.js",
+      "require": "./dist/gooey.cjs"
+    },
+    "./image": {
+      "types": "./dist/image.d.ts",
+      "import": "./dist/image.js",
+      "require": "./dist/image.cjs"
+    },
+    "./inputs": {
+      "types": "./dist/inputs.d.ts",
+      "import": "./dist/inputs.js",
+      "require": "./dist/inputs.cjs"
+    },
+    "./jelly": {
+      "types": "./dist/jelly.d.ts",
+      "import": "./dist/jelly.js",
+      "require": "./dist/jelly.cjs"
+    },
+    "./metal": {
+      "types": "./dist/metal.d.ts",
+      "import": "./dist/metal.js",
+      "require": "./dist/metal.cjs"
+    },
+    "./orbs": {
+      "types": "./dist/orbs.d.ts",
+      "import": "./dist/orbs.js",
+      "require": "./dist/orbs.cjs"
+    },
+    "./panels": {
+      "types": "./dist/panels.d.ts",
+      "import": "./dist/panels.js",
+      "require": "./dist/panels.cjs"
+    },
+    "./navigation": {
+      "types": "./dist/navigation.d.ts",
+      "import": "./dist/navigation.js",
+      "require": "./dist/navigation.cjs"
+    },
+    "./sliders": {
+      "types": "./dist/sliders.d.ts",
+      "import": "./dist/sliders.js",
+      "require": "./dist/sliders.cjs"
+    },
+    "./message-actions": {
+      "types": "./dist/message-actions.d.ts",
+      "import": "./dist/message-actions.js",
+      "require": "./dist/message-actions.cjs"
+    },
+    "./toast-stack": {
+      "types": "./dist/toast-stack.d.ts",
+      "import": "./dist/toast-stack.js",
+      "require": "./dist/toast-stack.cjs"
+    },
+    "./text-stream": {
+      "types": "./dist/text-stream.d.ts",
+      "import": "./dist/text-stream.js",
+      "require": "./dist/text-stream.cjs"
+    },
+    "./theme-reveal": {
+      "types": "./dist/theme-reveal.d.ts",
+      "import": "./dist/theme-reveal.js",
+      "require": "./dist/theme-reveal.cjs"
+    },
+    "./loading": {
+      "types": "./dist/loading.d.ts",
+      "import": "./dist/loading.js",
+      "require": "./dist/loading.cjs"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js",
+      "require": "./dist/dialog.cjs"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js",
+      "require": "./dist/select.cjs"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "require": "./dist/tooltip.cjs"
+    },
+    "./style.css": "./dist/familiar-vue.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/cards.js",
+    "./dist/cards.cjs",
+    "./dist/image.js",
+    "./dist/image.cjs",
+    "./dist/metal.js",
+    "./dist/metal.cjs"
+  ],
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "canvas",
+    "webgl",
+    "shader",
+    "svg"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "three": "^0.149.0",
+    "@paper-design/shaders": "^0.0.80"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@paper-design/shaders": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

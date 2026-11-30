@@ -1,0 +1,28 @@
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+const projectRoot = dirname(fileURLToPath(import.meta.url))
+const docsRoot = resolve(projectRoot, 'apps/docs')
+const libraryRoot = resolve(projectRoot, 'packages/library')
+
+export default defineConfig({
+  root: docsRoot,
+  plugins: [vue()],
+  resolve: {
+    alias: [
+      { find: /^familiar-vue$/, replacement: resolve(libraryRoot, 'src/index.ts') },
+      { find: /^familiar-vue\/(text-stream|bots|cards|copy-field|gallery|gooey|image|inputs|jelly|message-actions|metal|navigation|orbs|panels|sliders|theme-reveal|toast-stack|loading|dialog|select|tooltip)$/, replacement: resolve(libraryRoot, 'src/blocks/$1/index.ts') },
+    ],
+  },
+  build: {
+    outDir: resolve(projectRoot, 'dist'),
+    emptyOutDir: true,
+    base: './',
+  },
+  server: {
+    host: '127.0.0.1',
+    port: 5182,
+  },
+})

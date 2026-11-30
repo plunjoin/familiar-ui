@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" role="img" aria-label="Glowing ember sun over layered desert ridges">
+  <defs>
+    <linearGradient id="ember-sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#160711"/>
+      <stop offset="0.42" stop-color="#3d0f1d"/>
+      <stop offset="0.74" stop-color="#87301f"/>
+      <stop offset="1" stop-color="#d97632"/>
+    </linearGradient>
+    <radialGradient id="ember-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.28" stop-color="#ffc257"/>
+      <stop offset="0.6" stop-color="#ff7a2f" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff3d1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffca63" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff5a20" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge-far" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#68211d"/>
+      <stop offset="0.5" stop-color="#43121a"/>
+      <stop offset="1" stop-color="#260a12"/>
+    </linearGradient>
+    <linearGradient id="ridge-mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c0d16"/>
+      <stop offset="0.6" stop-color="#220710"/>
+      <stop offset="1" stop-color="#14040b"/>
+    </linearGradient>
+    <filter id="ember-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="ridge-glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="960" fill="url(#ember-sky)"/>
+  <circle cx="612" cy="372" r="330" fill="url(#ember-halo)" filter="url(#ember-blur)"/>
+
+  <g fill="none" stroke="#ffb354" stroke-width="1.6" opacity="0.34">
+    <circle cx="612" cy="372" r="112"/>
+    <circle cx="612" cy="372" r="162"/>
+    <circle cx="612" cy="372" r="224"/>
+    <circle cx="612" cy="372" r="298"/>
+    <circle cx="612" cy="372" r="386"/>
+  </g>
+
+  <circle cx="612" cy="372" r="150" fill="url(#ember-sun)" filter="url(#ridge-glow)"/>
+  <circle cx="612" cy="372" r="92" fill="#fff1c2" opacity="0.94"/>
+  <circle cx="588" cy="344" r="24" fill="#fffbe8" opacity="0.9"/>
+
+  <g opacity="0.8" fill="#ffbe71">
+    <circle cx="188" cy="258" r="2.2"/>
+    <circle cx="284" cy="164" r="1.4"/>
+    <circle cx="362" cy="290" r="1.8"/>
+    <circle cx="108" cy="388" r="1.5"/>
+    <circle cx="806" cy="210" r="2"/>
+    <circle cx="878" cy="322" r="1.4"/>
+    <circle cx="742" cy="142" r="1.7"/>
+  </g>
+
+  <path d="M0 616 L 150 540 L 300 610 L 430 546 L 560 620 L 690 556 L 840 626 L 960 570 L 960 960 L 0 960 Z" fill="url(#ridge-far)" opacity="0.9"/>
+  <path d="M0 700 L 120 646 L 260 716 L 420 642 L 570 724 L 700 662 L 850 734 L 960 674 L 960 960 L 0 960 Z" fill="#2a0913"/>
+  <path d="M0 780 C 160 736, 270 828, 430 776 S 700 736, 960 812 L 960 960 L 0 960 Z" fill="url(#ridge-mid)"/>
+  <path d="M0 870 C 200 826, 360 912, 560 862 S 820 838, 960 890 L 960 960 L 0 960 Z" fill="#0c0308"/>
+  <path d="M0 914 C 220 880, 410 946, 620 908 S 850 894, 960 924" fill="none" stroke="#ff8a3d" stroke-width="2.5" opacity="0.45"/>
+</svg>

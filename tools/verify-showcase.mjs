@@ -177,13 +177,23 @@ const initial = await evaluate(`(() => ({
   nav: [...document.querySelectorAll('.nav a')].map((a) => a.textContent.trim()),
   theme: document.documentElement.dataset.theme,
   overflow: document.documentElement.scrollWidth - innerWidth,
-  canvases: document.querySelectorAll('canvas').length
+  canvases: document.querySelectorAll('canvas').length,
+  cardCanvases: document.querySelectorAll('.component-card canvas').length,
+  heroCanvases: document.querySelectorAll('.hero-field-canvas').length,
+  heroCanvasSized: (() => {
+    const c = document.querySelector('.hero-field-canvas');
+    return !!c && c.width >= c.clientWidth && c.height >= c.clientHeight;
+  })(),
+  heroRail: document.querySelectorAll('.hero-rail .rail-item').length,
+  heroStage: !!document.querySelector('.hero-stage')
 }))()`)
 check('catalog loads in a visible headless page', initial.hidden === false, initial)
 check('catalog title and hero', initial.title === 'Components · Familiar Vue' && /Expressive interface pieces/.test(initial.h1 || ''), initial)
 check('all components listed', initial.cards >= 12 && initial.count === `${initial.cards} of ${initial.cards} shown`, initial)
 check('header nav has three entries', initial.nav.join(',') === 'Catalog,Guide,npm', initial.nav)
-check('catalog cards mount no canvas/WebGL demos', initial.canvases === 0, initial.canvases)
+check('catalog cards mount no canvas/WebGL demos', initial.cardCanvases === 0, initial)
+check('hero showreel mounts one sized canvas', initial.heroCanvases === 1 && initial.heroCanvasSized && initial.heroStage, initial)
+check('hero rail lists the featured previews', initial.heroRail >= 4, initial)
 check('no horizontal overflow at 1440', initial.overflow <= 0, initial.overflow)
 await screenshot('00-catalog-system-theme.png')
 
@@ -242,7 +252,7 @@ const runtimeFlow = await evaluate(`(async () => {
 })()`)
 check(
   'runtime filter shows only WebGL components',
-  runtimeFlow.cards === 3 && runtimeFlow.names.join(',') === 'Liquid Metal,Cloud Loading,Jelly Surface',
+  runtimeFlow.cards === 3 && runtimeFlow.names.join(',') === 'Liquid Metal,Loading,Jelly Surface',
   runtimeFlow
 )
 check('runtime filter exposes aria-pressed', runtimeFlow.pressed === 'true', runtimeFlow)
@@ -268,6 +278,98 @@ const heroAction = await evaluate(`(async () => {
   return { focused: document.activeElement?.closest('.search-field') !== null, scrollY: Math.round(scrollY) };
 })()`)
 check('hero action scrolls to the catalog and focuses search', heroAction.focused && heroAction.scrollY > 0, heroAction)
+
+/* ── Hero showreel: motion, reduced motion, theme repaint ─────────────── */
+await open('/', 2200)
+const showreel = await evaluate(`(async () => {
+  const canvas = document.querySelector('.hero-field-canvas');
+  const ctx = canvas.getContext('2d');
+  const hash = () => {
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let h = 0;
+    for (let i = 0; i < d.length; i += 64) h = (h * 31 + d[i]) >>> 0;
+    return h;
+  };
+  const first = hash();
+  await new Promise((r) => setTimeout(r, 900));
+  const second = hash();
+  return { first, second, painted: second !== first };
+})()`)
+check('hero showreel animates', showreel.painted, showreel)
+
+// Hold on the gooey motif so the metaball body can be captured and checked.
+const gooeyHeld = await evaluate(`(async () => {
+  const rail = [...document.querySelectorAll('.hero-rail .rail-item')];
+  for (let i = 0; i < 300; i++) {
+    if (rail[1].classList.contains('active')) break;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  // Let the cross-fade finish so the capture shows one resolved motif.
+  await new Promise((r) => setTimeout(r, 1400));
+  const canvas = document.querySelector('.hero-field-canvas');
+  const ctx = canvas.getContext('2d');
+  const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let solid = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && d[i + 1] > 140) solid++;
+  return { label: document.querySelector('.hero-field-caption-name')?.textContent?.trim(), solidPct: (solid / (canvas.width * canvas.height)) * 100 };
+})()`)
+check('the gooey motif renders a solid body', gooeyHeld.label === 'Liquid Gooey' && gooeyHeld.solidPct > 1, gooeyHeld)
+await screenshot('00b-hero-gooey.png')
+
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+await open('/', 2200)
+const reduced = await evaluate(`(async () => {
+  const canvas = document.querySelector('.hero-field-canvas');
+  const ctx = canvas.getContext('2d');
+  const hash = () => {
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let h = 0;
+    for (let i = 0; i < d.length; i += 64) h = (h * 31 + d[i]) >>> 0;
+    return h;
+  };
+  // Let the first paint and the resize observer's initial callback settle
+  // before sampling: the hero legitimately redraws twice on mount, and a
+  // running loop would keep changing after that.
+  await new Promise((r) => setTimeout(r, 800));
+  const first = hash();
+  await new Promise((r) => setTimeout(r, 1200));
+  const second = hash();
+  await new Promise((r) => setTimeout(r, 1200));
+  const third = hash();
+  return {
+    first, second, third,
+    steady: second === third,
+    painted: first !== 0,
+    matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  };
+})()`)
+check('reduced motion holds the hero still', reduced.matches && reduced.steady && reduced.painted, reduced)
+await send('Emulation.setEmulatedMedia', { features: [] })
+await open('/', 2200)
+
+const repaint = await evaluate(`(async () => {
+  const canvas = document.querySelector('.hero-field-canvas');
+  const ctx = canvas.getContext('2d');
+  const sample = () => {
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 256) sum += d[i + 1];
+    return sum;
+  };
+  const before = sample();
+  const beforeTheme = document.documentElement.dataset.theme;
+  document.querySelector('.theme-button').click();
+  await new Promise((r) => setTimeout(r, 600));
+  const after = sample();
+  // Read the theme before the restoring click, or it reads back as the
+  // original theme and the check compares a value against itself.
+  const afterTheme = document.documentElement.dataset.theme;
+  document.querySelector('.theme-button').click();
+  await new Promise((r) => setTimeout(r, 300));
+  return { before, after, beforeTheme, afterTheme, changed: before !== after };
+})()`)
+check('hero repaints when the theme flips', repaint.changed && repaint.beforeTheme !== repaint.afterTheme, repaint)
+await open('/', 2200)
 
 /* ── Component detail: orbs ───────────────────────────────────────────── */
 await clickByText('.component-card h3', 'Thinking Orbs')
@@ -715,11 +817,33 @@ const mobileClosed = await evaluate(`(() => ({
   menuDisplay: getComputedStyle(document.querySelector('.menu-button')).display,
   expanded: document.querySelector('.menu-button').getAttribute('aria-expanded'),
   columns: getComputedStyle(document.querySelector('.card-grid')).gridTemplateColumns,
-  heroColumns: getComputedStyle(document.querySelector('.hero-preview')).gridTemplateColumns
+  heroColumns: getComputedStyle(document.querySelector('.hero-inner')).gridTemplateColumns
 }))()`)
 check('mobile layout has no horizontal overflow', mobileClosed.overflow <= 0, mobileClosed)
 check('mobile navigation is collapsed until opened', mobileClosed.navDisplay === 'none' && mobileClosed.menuDisplay === 'flex' && mobileClosed.expanded === 'false', mobileClosed)
 check('mobile catalog is a single column', mobileClosed.columns.split(' ').length === 1 && mobileClosed.heroColumns.split(' ').length === 1, mobileClosed)
+const mobileHero = await evaluate(`(() => {
+  const canvas = document.querySelector('.hero-field-canvas');
+  const stage = document.querySelector('.hero-stage').getBoundingClientRect();
+  const rail = document.querySelector('.hero-rail').getBoundingClientRect();
+  return {
+    viewport: window.innerWidth,
+    stage: { left: Math.round(stage.left), right: Math.round(stage.right) },
+    rail: { left: Math.round(rail.left), right: Math.round(rail.right) },
+    canvasSized: canvas.width >= canvas.clientWidth && canvas.height >= canvas.clientHeight,
+    railItems: document.querySelectorAll('.hero-rail .rail-item').length,
+  };
+})()`)
+check(
+  'mobile hero stage and rail fit the viewport',
+  mobileHero.stage.left >= 0
+    && mobileHero.stage.right <= mobileHero.viewport
+    && mobileHero.rail.right <= mobileHero.viewport
+    && mobileHero.canvasSized
+    && mobileHero.railItems >= 4,
+  mobileHero,
+)
+await screenshot('07a-mobile-hero.png')
 const mobileOpen = await evaluate(`(async () => {
   document.querySelector('.menu-button').click();
   await new Promise((r) => setTimeout(r, 200));

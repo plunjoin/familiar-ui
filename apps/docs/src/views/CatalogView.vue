@@ -2,6 +2,8 @@
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from '../router-shim'
 import ComponentMark from '../components/ComponentMark.vue'
+import HeroField from '../hero/HeroField.vue'
+import { MOTIFS } from '../hero/motifs'
 import { categories, registry, searchComponents } from '../registry'
 
 const route = useRoute()
@@ -19,8 +21,19 @@ const counts = computed(() => ({
   webgl: registry.filter((entry) => entry.runtime === 'WebGL').length,
   dom: registry.filter((entry) => entry.runtime === 'DOM').length,
 }))
-const featured = computed(() => registry.filter((entry) => entry.featured))
 const runtimes = ['All', 'Canvas', 'SVG', 'WebGL', 'DOM'] as const
+
+/** Which motif the hero showreel is currently showing. */
+const heroIndex = ref(0)
+
+/** The featured entries that the hero showreel has a motif for, in order. */
+const heroRail = computed(() =>
+  MOTIFS.map((motif, index) => ({
+    motif,
+    index,
+    entry: registry.find((item) => item.slug === motif.slug),
+  })),
+)
 
 watch([query, category, runtime], () => {
   router.replace({
@@ -56,28 +69,59 @@ function scrollToCatalog() {
 
 <template>
   <main id="main" class="catalog-page" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="kicker">Familiar component library</p>
-        <h1 id="hero-title">Expressive interface pieces, ready to use.</h1>
-        <p class="lede">
-          Canvas, SVG and WebGL components. Browse a live example,
-          copy the import, and ship it in your Vue app.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="button primary" @click="scrollToCatalog">Browse components</button>
-          <RouterLink class="button secondary" to="/guide">Read the guide</RouterLink>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            Familiar component library
+          </p>
+          <h1 id="hero-title">Expressive interface pieces, ready to use.</h1>
+          <p class="lede">
+            Canvas, SVG and WebGL components. Browse a live example,
+            copy the import, and ship it in your Vue app.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" @click="scrollToCatalog">Browse components</button>
+            <RouterLink class="button secondary" to="/guide">Read the guide</RouterLink>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Components</dt><dd>{{ counts.all }}</dd></div>
+            <div><dt>Frameworks</dt><dd>Familiar</dd></div>
+          </dl>
         </div>
-        <dl class="hero-facts">
-          <div><dt>Components</dt><dd>{{ counts.all }}</dd></div>
-          <div><dt>Frameworks</dt><dd>Familiar</dd></div>
-        </dl>
+
+        <div class="hero-side">
+          <div class="hero-stage">
+            <HeroField @change="(i) => (heroIndex = i)" />
+          </div>
+
+          <nav class="hero-rail" aria-label="Featured component previews">
+            <RouterLink
+              v-for="item in heroRail"
+              :key="item.motif.slug"
+              class="rail-item"
+              :class="{ active: item.index === heroIndex }"
+              :to="`/components/${item.motif.slug}`"
+              :aria-current="item.index === heroIndex ? 'true' : undefined"
+            >
+              <span class="rail-mark">
+                <ComponentMark v-if="item.entry" :kind="item.entry.preview.kind" :accent="item.entry.preview.accent" />
+              </span>
+              <span class="rail-text">
+                <span class="rail-name">{{ item.motif.label }}</span>
+                <span class="rail-detail">{{ item.motif.detail }}</span>
+              </span>
+              <span class="rail-index">{{ String(item.index + 1).padStart(2, '0') }}</span>
+            </RouterLink>
+          </nav>
+        </div>
       </div>
-      <div class="hero-preview" aria-label="Featured component previews">
-        <RouterLink v-for="entry in featured" :key="entry.slug" class="preview-tile" :to="`/components/${entry.slug}`">
-          <ComponentMark :kind="entry.preview.kind" :accent="entry.preview.accent" />
-          <span>{{ entry.name }}</span>
-        </RouterLink>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-track"><span class="hero-scroll-thumb"></span></span>
       </div>
     </section>
 

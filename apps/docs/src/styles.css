@@ -190,26 +190,183 @@ h3 { font-size: var(--text-lg); }
 .menu-button span { width: 16px; height: 1px; background: currentColor; }
 
 /* ── Catalog hero ────────────────────────────────────────────────────── */
+/* The hero is a full-bleed band. The atmosphere is CSS — a slow, soft
+   gradient wash that gives the page depth for almost no cost — and the
+   live motif runs in a bounded panel on the right, at the scale its
+   component actually renders at. */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
-  gap: var(--space-16); align-items: center; min-height: calc(100dvh - var(--header-height));
+  position: relative;
+  min-height: calc(100dvh - var(--header-height));
   padding: var(--space-16) 0;
+  isolation: isolate;
+  overflow: hidden;
 }
+/* Two counter-drifting accent washes. They move on a long, eased cycle so
+   the page feels alive without ever pulling focus. */
+.hero-ambient {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 42% 38% at 18% 32%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 68%),
+    radial-gradient(ellipse 38% 44% at 84% 62%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 62% 12%, color-mix(in srgb, var(--color-text-muted) 10%, transparent), transparent 72%);
+  animation: hero-drift 26s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.5%, -1.5%, 0) scale(1.04); }
+  100% { transform: translate3d(-1.5%, 1%, 0) scale(1.02); }
+}
+/* A ruled surface behind the hero, fading out at the edges. */
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: .3;
+  content: "";
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000, transparent 78%);
+  pointer-events: none;
+}
+/* The bottom of the band melts into the page background. */
+.hero::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, var(--color-canvas));
+  content: "";
+  pointer-events: none;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+  gap: var(--space-16);
+  align-items: center;
+  width: min(var(--wrap), calc(100% - var(--space-16)));
+}
+.hero-side { display: flex; min-width: 0; flex-direction: column; gap: var(--space-4); }
 .hero h1 { max-width: 700px; margin: 0; }
+.hero-kicker { display: flex; align-items: center; gap: var(--space-2); }
+/* A slow pulse on the status dot, so the hero reads as alive at rest. */
+.hero-kicker-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
+  animation: hero-pulse 2.8s var(--ease-out) infinite;
+}
+@keyframes hero-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 0%, transparent); }
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 .hero-facts { display: flex; gap: var(--space-10); margin: var(--space-12) 0 0; }
 .hero-facts div { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
 .hero-facts dt { color: var(--color-text-muted); font: 500 var(--text-xs)/1.4 var(--font-mono); }
 .hero-facts dd { margin: var(--space-1) 0 0; font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
-.hero-preview { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-.preview-tile {
-  display: block; overflow: hidden; border: 1px solid var(--color-border);
-  border-radius: var(--radius-card); background: var(--color-surface);
-  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+
+/* ── Hero stage ──────────────────────────────────────────────────────── */
+/* The panel the live motif paints into. It keeps the canvas at a fixed
+   aspect so the motif reads the way its component does, rather than
+   stretching to whatever the band happens to be. */
+.hero-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-sunken);
+  box-shadow: var(--shadow-panel);
 }
-.preview-tile:first-child { grid-column: 1 / -1; }
-.preview-tile:hover { transform: translateY(-2px); border-color: var(--color-border-strong); text-decoration: none; }
-.preview-tile span { display: block; padding: var(--space-3); border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font: 11px/1.4 var(--font-mono); }
+
+/* ── Hero rail ────────────────────────────────────────────────────────── */
+.hero-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-surface) 62%, transparent);
+  backdrop-filter: blur(16px);
+}
+.rail-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  transition: background var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+.rail-item:hover { background: var(--color-surface-raised); border-color: var(--color-border); text-decoration: none; transform: translateX(-2px); }
+.rail-item.active { background: color-mix(in srgb, var(--color-accent) 9%, transparent); border-color: color-mix(in srgb, var(--color-accent) 32%, transparent); }
+.rail-mark {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-sunken);
+}
+.rail-mark svg { height: 100%; width: 100%; }
+.rail-text { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+.rail-name { color: var(--color-text); font-size: var(--text-sm); font-weight: 500; }
+.rail-detail { color: var(--color-text-muted); font: 10px/1.4 var(--font-mono); }
+.rail-index { color: var(--color-text-muted); font: 10px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.rail-item.active .rail-index { color: var(--color-accent); }
+
+/* ── Hero scroll cue ─────────────────────────────────────────────────── */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+}
+.hero-scroll-track {
+  display: block;
+  width: 1px;
+  height: 34px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+.hero-scroll-thumb {
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: var(--color-accent);
+  animation: hero-scroll 2.2s var(--ease-out) infinite;
+}
+@keyframes hero-scroll {
+  0% { transform: translateY(-14px); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
+
+/* ── Hero entrance ───────────────────────────────────────────────────── */
+/* The copy and the rail rise in on load, staggered, so the hero opens as
+   a sequence rather than a slab. The stage itself is already animating,
+   so it is not part of the stagger. */
+.hero-copy > * {
+  animation: hero-rise 620ms var(--ease-out) backwards;
+}
+.hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+.hero-copy > *:nth-child(2) { animation-delay: 110ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 180ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 320ms; }
+.hero-side { animation: hero-rise 620ms var(--ease-out) 260ms backwards; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 
 /* ── Catalog filters and cards ───────────────────────────────────────── */
 .catalog { padding: var(--space-16) 0 var(--space-20); scroll-margin-top: var(--header-height); }
@@ -352,8 +509,9 @@ h3 { font-size: var(--text-lg); }
 .lab-foot a { color: var(--ink); }
 
 @media (max-width: 1024px) {
-  .hero { grid-template-columns: 1fr; gap: var(--space-10); min-height: auto; }
-  .hero-preview { max-width: 640px; }
+  .hero-inner { grid-template-columns: 1fr; gap: var(--space-10); }
+  .hero { min-height: auto; }
+  .hero-rail { max-width: 640px; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters { grid-template-columns: 1fr 160px; }
   .runtime-filters { grid-column: 1 / -1; }
@@ -370,8 +528,9 @@ h3 { font-size: var(--text-lg); }
   .nav a { min-height: 44px; display: flex; align-items: center; }
   .menu-button { display: flex; }
   .theme-button span, .kbd-hint { display: none; }
-  .hero { padding: var(--space-12) 0; }
+  .hero { padding: var(--space-12) 0 var(--space-16); }
   .hero-facts { gap: var(--space-6); }
+  .hero-scroll { display: none; }
   .card-grid { grid-template-columns: 1fr; }
   .filters { grid-template-columns: 1fr; }
   .runtime-filters { grid-column: auto; overflow-x: auto; }
@@ -379,8 +538,8 @@ h3 { font-size: var(--text-lg); }
 }
 @media (max-width: 540px) {
   h1 { font-size: 34px; }
-  .hero-preview { grid-template-columns: 1fr; }
-  .preview-tile:first-child { grid-column: auto; }
+  .hero-rail { padding: var(--space-1); }
+  .rail-item { grid-template-columns: 36px minmax(0, 1fr) auto; gap: var(--space-2); }
   .hero-facts { flex-wrap: wrap; }
   .demo-shell .wrap { width: calc(100% - var(--space-8)); }
   .demo-shell .lab-stage { min-height: 300px; padding: var(--space-8) var(--space-5); }

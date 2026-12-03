@@ -27,6 +27,7 @@ export const inputField: ComponentMeta = {
     { name: 'secret', type: 'boolean', defaultValue: 'false', description: 'label: draw a password field with an eye toggle.' },
     { name: 'showcase', type: 'boolean', defaultValue: 'false', description: 'label: keep autofill and password managers away.' },
     { name: 'minLength', type: 'number', defaultValue: '8', description: 'password: shortest password the length rule accepts.' },
+    { name: 'showRules', type: 'boolean', defaultValue: 'false', description: 'password: show the strength meter and the four rule checks.' },
     { name: 'length', type: '4 | 6', defaultValue: '6', description: 'code: number of digits.' },
     { name: 'answer', type: "'Accept' | 'Reject'", defaultValue: "'Accept'", description: 'code: what a full row gets back.' },
     { name: 'maxTags', type: 'number', defaultValue: '6', description: 'tags: how many tags the field holds, 3..10.' },

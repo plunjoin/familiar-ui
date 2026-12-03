@@ -349,10 +349,6 @@ const bendTransform = computed(() => `translate(${bendX.value}px, ${bendY.value}
   transition: opacity 140ms ease;
 }
 
-.gooey-btn:focus-visible {
-  outline-color: var(--ground);
-}
-
 .gooey-plus {
   font-size: 27px;
 }

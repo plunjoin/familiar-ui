@@ -40,7 +40,6 @@ const CSS = /* css */ `
 .fv-inp input, .fv-inp textarea, .fv-inp button { font: inherit; letter-spacing: inherit; }
 .fv-inp input, .fv-inp textarea { color: inherit; }
 .fv-inp button { color: inherit; }
-.fv-inp :focus-visible { outline: 2px solid var(--fi-accent); outline-offset: 2px; }
 
 /* ══ label — the floating label ═════════════════════════════════════════ */
 .fv-inp-lbi { position: relative; display: grid; place-items: center; padding-top: 12px; }
@@ -147,9 +146,6 @@ const CSS = /* css */ `
   border-radius: var(--fi-pws-r, 20px);
   background: var(--fi-slab);
   transition: border-color 160ms ease, background-color 160ms ease;
-}
-.fv-inp-pws-field:focus-within {
-  border-color: color-mix(in srgb, var(--fi-ink) 20%, var(--fi-slab));
 }
 .fv-inp-pws-input {
   flex: 1;
@@ -355,7 +351,6 @@ const CSS = /* css */ `
   cursor: text;
   transition: box-shadow 160ms ease;
 }
-.fv-inp-tgi-field:focus-within { box-shadow: 0 0 0 1px var(--fi-line); }
 .fv-inp-tgi-chip {
   display: inline-flex;
   align-items: center;
@@ -777,9 +772,6 @@ const CSS = /* css */ `
   box-shadow: inset 0 0 0 1px transparent;
   transition: box-shadow 220ms ease;
 }
-.fv-inp-fer-field:focus-within {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fi-ink) 30%, transparent);
-}
 .fv-inp-fer[data-error] .fv-inp-fer-field { box-shadow: inset 0 0 0 1.5px var(--fi-red); }
 .fv-inp-fer-field[data-shake] { animation: fv-inp-fer-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 .fv-inp-fer-input {
@@ -919,7 +911,6 @@ const CSS = /* css */ `
   transition: box-shadow 160ms ease, border-radius 200ms ease;
 }
 .fv-inp-inv-field[data-one] { border-radius: 20px; }
-.fv-inp-inv-field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fi-ink) 32%, var(--fi-slab)); }
 .fv-inp-inv-input {
   flex: 1;
   min-width: 12px;
@@ -1068,12 +1059,6 @@ const CSS = /* css */ `
   mask-image: none;
   -webkit-mask-image: none;
 }
-.fv-inp-rct-num:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--fi-accent);
-  mask-image: none;
-  -webkit-mask-image: none;
-}
 .fv-inp-rct-pair { display: flex; }
 .fv-inp-rct-col {
   width: 0;
@@ -1111,7 +1096,6 @@ const CSS = /* css */ `
   text-align: center;
   outline: none;
 }
-.fv-inp-rct-edit:focus-visible { outline: 2px solid var(--fi-accent); outline-offset: 1px; }
 
 /* ══ search — one object, the width is the state ════════════════════════ */
 .fv-inp-sek {
@@ -1148,9 +1132,6 @@ const CSS = /* css */ `
 .fv-inp-sek:not([data-open])[data-press] .fv-inp-sek-skin {
   --fi-sek-sk: 0.93;
   transition-duration: 160ms;
-}
-.fv-inp-sek-skin:focus-within {
-  box-shadow: inset 0 0 0 1px var(--fi-line), 0 0 0 2px var(--fi-accent);
 }
 .fv-inp-sek-lens {
   position: absolute;
@@ -1233,12 +1214,6 @@ const CSS = /* css */ `
      border across the neck would read as two overlapping circles rather
      than one liquid body */
   box-shadow: none;
-}
-/* keyboard focus still needs a ring, and it has to sit outside the skin
-   (the ball's own edge is the goo's, not a box-shadow) */
-.fv-inp-sek[data-ball] .fv-inp-sek-hit:focus-visible {
-  outline: 2px solid var(--fi-accent);
-  outline-offset: 3px;
 }
 .fv-inp-sek[data-ball]:not([data-open]) .fv-inp-sek-skin,
 .fv-inp-sek[data-ball]:not([data-open]) .fv-inp-sek-hit {

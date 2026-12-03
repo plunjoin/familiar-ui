@@ -214,7 +214,6 @@ function onDissipated() {
   outline: none;
 }
 .cl-input::placeholder { color: var(--muted, #9aa1ac); }
-.cl-input:focus { border-color: color-mix(in srgb, var(--accent, #9ec5ff) 60%, transparent); }
 .cl-progress {
   display: inline-flex;
   align-items: center;

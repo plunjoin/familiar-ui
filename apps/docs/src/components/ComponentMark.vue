@@ -192,6 +192,24 @@ const clipId = `mark-clip-${useId()}`
       </g>
       <rect x="122" y="100" width="44" height="14" rx="7" :fill="accent" />
     </g>
+    <g v-else-if="kind === 'form'">
+      <rect x="56" y="32" width="128" height="26" rx="9" fill="#1c1e24" :stroke="accent" stroke-opacity=".6" />
+      <circle cx="72" cy="45" r="5" fill="none" :stroke="accent" stroke-width="1.8" />
+      <path d="M76 49l4 4" :stroke="accent" stroke-width="1.8" stroke-linecap="round" />
+      <rect x="86" y="43" width="52" height="4" rx="2" :fill="accent" opacity=".55" />
+      <g :fill="accent">
+        <rect x="58" y="74" width="12" height="12" rx="3" />
+        <rect x="58" y="98" width="12" height="12" rx="3" />
+        <rect x="132" y="74" width="12" height="12" rx="3" opacity=".35" />
+        <rect x="132" y="98" width="12" height="12" rx="3" />
+      </g>
+      <g :fill="accent" opacity=".65">
+        <rect x="78" y="77" width="42" height="5" rx="2.5" />
+        <rect x="78" y="101" width="34" height="5" rx="2.5" />
+        <rect x="152" y="77" width="32" height="5" rx="2.5" />
+        <rect x="152" y="101" width="26" height="5" rx="2.5" />
+      </g>
+    </g>
     <g v-else-if="kind === 'select'">
       <rect x="62" y="30" width="116" height="26" rx="8" fill="#1c1e24" :stroke="accent" stroke-opacity=".6" />
       <rect x="74" y="41" width="52" height="4" rx="2" :fill="accent" opacity=".8" />

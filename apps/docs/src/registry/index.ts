@@ -6,6 +6,7 @@ import { expressiveSlider } from './catalog/expressive-slider'
 import { gallery } from './catalog/gallery'
 import { imageStudio } from './catalog/image-studio'
 import { inputField } from './catalog/input-field'
+import { formControls } from './catalog/forms'
 import { liquidGooey } from './catalog/liquid-gooey'
 import { liquidMetal } from './catalog/liquid-metal'
 import { messageActions } from './catalog/message-actions'
@@ -17,6 +18,8 @@ import { toastStack } from './catalog/toast-stack'
 import { loading } from './catalog/loading'
 import { jellySurface } from './catalog/jelly'
 import { dialog } from './catalog/dialog'
+import { drawer } from './catalog/drawer'
+import { progressRing } from './catalog/progress-ring'
 import { select } from './catalog/select'
 import { tooltip } from './catalog/tooltip'
 import type { ComponentCategory, ComponentMeta } from './types'
@@ -32,6 +35,7 @@ export const registry: ComponentMeta[] = [
   navigationBar,
   expressiveSlider,
   inputField,
+  formControls,
   messageActions,
   resizablePanels,
   toastStack,
@@ -41,6 +45,8 @@ export const registry: ComponentMeta[] = [
   gallery,
   jellySurface,
   dialog,
+  drawer,
+  progressRing,
   select,
   tooltip,
 ]

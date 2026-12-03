@@ -902,11 +902,6 @@ function reset() {
   font: 12.5px/1.4 var(--font-sans);
 }
 
-.chat-form input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
 .chat-send {
   min-width: 62px;
   min-height: 36px;

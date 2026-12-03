@@ -42,9 +42,12 @@ import { BotAvatar } from 'familiar-vue/bots'
 | --- | --- |
 | `familiar-vue/bots` | `BotAvatar`, `BotList` |
 | `familiar-vue/cards` | `CardDeck` |
+| `familiar-vue/dialog` | `Dialog` |
 | `familiar-vue/gallery` | `GalleryGrid`, `MusicPlayer`, `VideoPlayer` |
+| `familiar-vue/forms` | `SearchField`, `CheckboxGroup`, `ButtonGroup` |
 | `familiar-vue/gooey` | `Liquid`, `LiquidItem` |
 | `familiar-vue/image` | `ImageStudio` |
+| `familiar-vue/drawer` | `Drawer` |
 | `familiar-vue/inputs` | `InputField` |
 | `familiar-vue/jelly` | `JellySurface` |
 | `familiar-vue/loading` | `Loading`, `BreathingRing`, `CloudLoading` |
@@ -53,9 +56,12 @@ import { BotAvatar } from 'familiar-vue/bots'
 | `familiar-vue/navigation` | `NavigationBar` |
 | `familiar-vue/orbs` | `ThinkingOrb` |
 | `familiar-vue/panels` | `ResizablePanels` |
+| `familiar-vue/progress-ring` | `ProgressRing` |
+| `familiar-vue/select` | `Select` |
 | `familiar-vue/sliders` | `ExpressiveSlider` |
 | `familiar-vue/theme-reveal` | `ThemeReveal` |
 | `familiar-vue/toast-stack` | `ToastStack` |
+| `familiar-vue/tooltip` | `Tooltip` |
 
 ```vue
 <script setup lang="ts">

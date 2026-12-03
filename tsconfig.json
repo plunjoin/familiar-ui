@@ -18,6 +18,7 @@
       "familiar-vue/cards": ["./packages/library/src/blocks/cards/index.ts"],
       "familiar-vue/copy-field": ["./packages/library/src/blocks/copy-field/index.ts"],
       "familiar-vue/gallery": ["./packages/library/src/blocks/gallery/index.ts"],
+      "familiar-vue/forms": ["./packages/library/src/blocks/forms/index.ts"],
       "familiar-vue/gooey": ["./packages/library/src/blocks/gooey/index.ts"],
       "familiar-vue/image": ["./packages/library/src/blocks/image/index.ts"],
       "familiar-vue/inputs": ["./packages/library/src/blocks/inputs/index.ts"],
@@ -32,6 +33,8 @@
       "familiar-vue/toast-stack": ["./packages/library/src/blocks/toast-stack/index.ts"],
       "familiar-vue/loading": ["./packages/library/src/blocks/loading/index.ts"],
       "familiar-vue/dialog": ["./packages/library/src/blocks/dialog/index.ts"],
+      "familiar-vue/drawer": ["./packages/library/src/blocks/drawer/index.ts"],
+      "familiar-vue/progress-ring": ["./packages/library/src/blocks/progress-ring/index.ts"],
       "familiar-vue/select": ["./packages/library/src/blocks/select/index.ts"],
       "familiar-vue/tooltip": ["./packages/library/src/blocks/tooltip/index.ts"]
     }

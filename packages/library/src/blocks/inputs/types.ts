@@ -32,7 +32,7 @@ export interface InputPalette {
   slab?: string
   /** Recessed ground behind a variant that has no card. Default `#f1f1f0`. */
   ground?: string
-  /** Keyboard focus ring and the signed-in accent. Default `#2231dd`. */
+  /** Signed-in accent. Default `#2231dd`. Focus rings are not drawn. */
   accent?: string
 }
 
@@ -60,6 +60,9 @@ export interface InputFieldProps {
 
   /** password: shortest password the length rule accepts. Default 8. */
   minLength?: number
+  /** password: show the strength meter and the four rule checks.
+   *  Default false. */
+  showRules?: boolean
 
   /** code: how many digits, 4 or 6. Default 6. */
   length?: 4 | 6

@@ -14,7 +14,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^familiar-vue$/, replacement: resolve(libraryRoot, 'src/index.ts') },
-      { find: /^familiar-vue\/(text-stream|bots|cards|copy-field|gallery|gooey|image|inputs|jelly|message-actions|metal|navigation|orbs|panels|sliders|theme-reveal|toast-stack|loading|dialog|select|tooltip)$/, replacement: resolve(libraryRoot, 'src/blocks/$1/index.ts') },
+      { find: /^familiar-vue\/(text-stream|bots|cards|copy-field|gallery|forms|gooey|image|inputs|jelly|message-actions|metal|navigation|orbs|panels|sliders|theme-reveal|toast-stack|loading|dialog|drawer|progress-ring|select|tooltip)$/, replacement: resolve(libraryRoot, 'src/blocks/$1/index.ts') },
     ],
   },
   build: {

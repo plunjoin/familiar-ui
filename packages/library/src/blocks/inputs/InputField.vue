@@ -65,6 +65,7 @@ const props = withDefaults(defineProps<InputFieldProps>(), {
   secret: false,
   showcase: false,
   minLength: 8,
+  showRules: false,
   length: 6,
   answer: 'Accept',
   maxTags: 6,
@@ -1775,7 +1776,7 @@ onBeforeUnmount(() => {
         </button>
       </label>
 
-      <div class="fv-inp-pws-panel">
+      <div v-if="showRules" class="fv-inp-pws-panel">
         <div class="fv-inp-pws-meter">
           <div class="fv-inp-pws-bar">
             <span v-for="i in 4" :key="i" class="fv-inp-pws-seg">
@@ -1790,7 +1791,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <ul class="fv-inp-pws-rules">
+      <ul v-if="showRules" class="fv-inp-pws-rules">
         <li v-for="(rule, i) in passwordRules" :key="rule" :data-met="passwordMet[i] ? '' : undefined">
           <svg class="fv-inp-pws-tick" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <circle cx="9" cy="9" r="8" />

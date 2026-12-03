@@ -131,11 +131,6 @@ function onKey(e: KeyboardEvent) {
   gap: 8px;
   outline: none;
 }
-.scrubber:focus-visible {
-  border-radius: var(--radius-sm);
-  box-shadow: 0 0 0 2px var(--ink);
-}
-
 .scrub-arrow {
   flex: none;
   width: 24px;

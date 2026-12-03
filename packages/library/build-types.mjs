@@ -31,6 +31,7 @@ const entries = [
   { flat: 'cards.d.ts', source: 'blocks/cards/index.d.ts', default: false },
   { flat: 'copy-field.d.ts', source: 'blocks/copy-field/index.d.ts', default: false },
   { flat: 'gallery.d.ts', source: 'blocks/gallery/index.d.ts', default: false },
+  { flat: 'forms.d.ts', source: 'blocks/forms/index.d.ts', default: false },
   { flat: 'gooey.d.ts', source: 'blocks/gooey/index.d.ts', default: false },
   { flat: 'image.d.ts', source: 'blocks/image/index.d.ts', default: false },
   { flat: 'inputs.d.ts', source: 'blocks/inputs/index.d.ts', default: false },
@@ -45,6 +46,8 @@ const entries = [
   { flat: 'toast-stack.d.ts', source: 'blocks/toast-stack/index.d.ts', default: false },
   { flat: 'loading.d.ts', source: 'blocks/loading/index.d.ts', default: false },
   { flat: 'dialog.d.ts', source: 'blocks/dialog/index.d.ts', default: false },
+  { flat: 'drawer.d.ts', source: 'blocks/drawer/index.d.ts', default: false },
+  { flat: 'progress-ring.d.ts', source: 'blocks/progress-ring/index.d.ts', default: false },
   { flat: 'select.d.ts', source: 'blocks/select/index.d.ts', default: false },
   { flat: 'tooltip.d.ts', source: 'blocks/tooltip/index.d.ts', default: false },
 ]
@@ -67,4 +70,4 @@ for (const entry of entries) {
   if (!existsSync(join(output, entry.source))) throw new Error(`Emit incomplete: ${entry.source}`)
 }
 
-console.log('Declarations emitted for index, text-stream, bots, cards, copy-field, gallery, gooey, image, inputs, jelly, message-actions, metal, navigation, orbs, panels, sliders, theme-reveal, toast-stack, loading, dialog, select and tooltip.')
+console.log('Declarations emitted for index, text-stream, bots, cards, copy-field, gallery, forms, gooey, image, inputs, jelly, message-actions, metal, navigation, orbs, panels, sliders, theme-reveal, toast-stack, loading, dialog, drawer, progress-ring, select and tooltip.')

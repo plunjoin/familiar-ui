@@ -48,6 +48,11 @@
       "import": "./dist/gallery.js",
       "require": "./dist/gallery.cjs"
     },
+    "./forms": {
+      "types": "./dist/forms.d.ts",
+      "import": "./dist/forms.js",
+      "require": "./dist/forms.cjs"
+    },
     "./gooey": {
       "types": "./dist/gooey.d.ts",
       "import": "./dist/gooey.js",
@@ -122,6 +127,16 @@
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.js",
       "require": "./dist/dialog.cjs"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js",
+      "require": "./dist/drawer.cjs"
+    },
+    "./progress-ring": {
+      "types": "./dist/progress-ring.d.ts",
+      "import": "./dist/progress-ring.js",
+      "require": "./dist/progress-ring.cjs"
     },
     "./select": {
       "types": "./dist/select.d.ts",

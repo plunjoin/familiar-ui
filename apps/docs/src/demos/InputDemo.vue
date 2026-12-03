@@ -7,7 +7,7 @@ import { theme } from '../composables/theme'
 
 const VARIANTS: Array<{ id: InputVariant; label: string; note: string }> = [
   { id: 'label', label: 'Label', note: 'Focus lifts the label into the top edge; the top line parts under it.' },
-  { id: 'password', label: 'Password', note: 'A bar fills and four rules tick off as you type. Nothing turns red.' },
+  { id: 'password', label: 'Password', note: 'A clean field. Turn on Rules to fill the bar and tick off four checks as you type.' },
   { id: 'code', label: 'Code', note: 'Paste, autofill and backspace all work; a right code fuses the cells.' },
   { id: 'tags', label: 'Tags', note: 'Type, arrow the suggestions, Enter or comma lands a springy chip.' },
   { id: 'autocomplete', label: 'Autocomplete', note: 'The ending waits in grey. Tab takes it all, → one word, or press a word.' },
@@ -55,6 +55,7 @@ watch(variant, () => {
 /* ── per-variant knobs ─────────────────────────────────────────────── */
 const corner = ref(20)
 const minLength = ref(8)
+const showRules = ref(false)
 const codeLength = ref<4 | 6>(6)
 const answer = ref<'Accept' | 'Reject'>('Accept')
 const maxTags = ref(6)
@@ -94,6 +95,7 @@ const showcase = ref(true)
           :palette="palette"
           :corner="corner"
           :min-length="minLength"
+          :show-rules="showRules"
           :length="codeLength"
           :answer="answer"
           :max-tags="maxTags"
@@ -154,6 +156,10 @@ const showcase = ref(true)
 
       <template v-else-if="variant === 'password'">
         <label class="control">
+          <span class="control-head"><span>Show rules</span><output>{{ showRules ? 'on' : 'off' }}</output></span>
+          <input v-model="showRules" type="checkbox" aria-label="Show password rules" />
+        </label>
+        <label v-if="showRules" class="control">
           <span class="control-head"><span>Length</span><output>{{ minLength }}</output></span>
           <input v-model.number="minLength" type="range" min="6" max="16" step="1" aria-label="Minimum length" />
         </label>

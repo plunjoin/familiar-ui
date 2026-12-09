@@ -1,5 +1,7 @@
 /** Shared, unstyled-by-default form controls for host applications. */
 
+import type { Component } from 'vue'
+
 export interface SearchFieldProps {
   /** Search text. Use with `v-model`. */
   modelValue: string
@@ -56,4 +58,33 @@ export interface ButtonGroupProps {
   className?: string
   /** Slot for a host-defined class on each button. */
   buttonClassName?: string
+}
+
+/** How an action button is dressed. */
+export type ActionButtonVariant = 'primary' | 'outline' | 'ghost' | 'text' | 'danger'
+
+/** How tall an action button is. */
+export type ActionButtonSize = 'small' | 'medium'
+
+export interface ActionButtonProps {
+  /** How the button is dressed. Default `'outline'`. */
+  variant?: ActionButtonVariant
+  /** How tall the button is. Default `'medium'`. */
+  size?: ActionButtonSize
+  /** Disable the button. */
+  disabled?: boolean
+  /** Button type. Ignored when `as` is not `'button'`. */
+  type?: 'button' | 'submit' | 'reset'
+  /** Element or component to render. Default `'button'`. */
+  as?: string | Component
+  /** Router target, for a link rendered as a component. */
+  to?: string | Record<string, unknown>
+  /** Href, for a link rendered as an anchor. */
+  href?: string
+  /** Accessible name when the button carries no visible label. */
+  ariaLabel?: string
+  /** Marks the button as carrying a state, such as an active filter. */
+  active?: boolean
+  /** Extra class names on the button. */
+  className?: string
 }

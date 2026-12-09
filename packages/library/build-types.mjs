@@ -32,11 +32,13 @@ const entries = [
   { flat: 'copy-field.d.ts', source: 'blocks/copy-field/index.d.ts', default: false },
   { flat: 'gallery.d.ts', source: 'blocks/gallery/index.d.ts', default: false },
   { flat: 'forms.d.ts', source: 'blocks/forms/index.d.ts', default: false },
+  { flat: 'layout.d.ts', source: 'blocks/layout/index.d.ts', default: false },
   { flat: 'gooey.d.ts', source: 'blocks/gooey/index.d.ts', default: false },
   { flat: 'image.d.ts', source: 'blocks/image/index.d.ts', default: false },
   { flat: 'inputs.d.ts', source: 'blocks/inputs/index.d.ts', default: false },
   { flat: 'jelly.d.ts', source: 'blocks/jelly/index.d.ts', default: true },
   { flat: 'message-actions.d.ts', source: 'blocks/message-actions/index.d.ts', default: false },
+  { flat: 'messages.d.ts', source: 'blocks/messages/index.d.ts', default: false },
   { flat: 'metal.d.ts', source: 'blocks/metal/index.d.ts', default: false },
   { flat: 'navigation.d.ts', source: 'blocks/navigation/index.d.ts', default: false },
   { flat: 'orbs.d.ts', source: 'blocks/orbs/index.d.ts', default: false },
@@ -70,4 +72,4 @@ for (const entry of entries) {
   if (!existsSync(join(output, entry.source))) throw new Error(`Emit incomplete: ${entry.source}`)
 }
 
-console.log('Declarations emitted for index, text-stream, bots, cards, copy-field, gallery, forms, gooey, image, inputs, jelly, message-actions, metal, navigation, orbs, panels, sliders, theme-reveal, toast-stack, loading, dialog, drawer, progress-ring, select and tooltip.')
+console.log('Declarations emitted for index, text-stream, bots, cards, copy-field, gallery, forms, layout, gooey, image, inputs, jelly, message-actions, messages, metal, navigation, orbs, panels, sliders, theme-reveal, toast-stack, loading, dialog, drawer, progress-ring, select and tooltip.')

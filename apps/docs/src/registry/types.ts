@@ -36,7 +36,7 @@ export interface ComponentMeta {
   props: PropDoc[]
   usage: string
   preview: {
-    kind: 'bots' | 'cards' | 'copy-field' | 'dialog' | 'form' | 'gallery' | 'gooey' | 'image' | 'inputs' | 'jelly' | 'loading' | 'message-actions' | 'metal' | 'navigation' | 'orbs' | 'panels' | 'select' | 'sliders' | 'theme' | 'toast-stack' | 'tooltip'
+    kind: 'bots' | 'cards' | 'copy-field' | 'dialog' | 'form' | 'gallery' | 'gooey' | 'image' | 'inputs' | 'jelly' | 'layout' | 'loading' | 'message-actions' | 'messages' | 'metal' | 'navigation' | 'orbs' | 'panels' | 'select' | 'sliders' | 'theme' | 'toast-stack' | 'tooltip'
     accent: string
   }
   demo: () => Promise<{ default: Component }>

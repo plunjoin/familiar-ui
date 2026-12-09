@@ -27,6 +27,11 @@ const CSS = /* css */ `
   letter-spacing: -0.01em;
   -webkit-tap-highlight-color: transparent;
 }
+/* A right-hand message mirrors the whole group: chips, the add button and the
+   hover actions all sit on the inner side, the way the left ones sit outside. */
+.fv-rxn[data-align="end"] { align-items: flex-end; }
+.fv-rxn[data-align="end"] .fv-rxn-msg { align-items: flex-end; }
+.fv-rxn[data-align="end"] .fv-rxn-row { flex-direction: row-reverse; }
 .fv-rxn[data-theme="dark"] {
   --rxn-ink: #f4f3f1;
   --rxn-slab: #262626;
@@ -212,6 +217,20 @@ const CSS = /* css */ `
   pointer-events: none;
   transition-duration: 90ms;
   transition-delay: 0ms;
+}
+/* A picture is the message when there are no words, so it keeps the pill's
+   hover actions and the reaction chips under it. */
+.fv-rxn-text.is-pictures { padding: 8px; white-space: normal; }
+.fv-rxn-text.is-deck { padding: 0; }
+.fv-rxn-morph:has(.is-deck) { background: transparent; box-shadow: none; }
+.fv-rxn-pictures { display: flex; flex-wrap: wrap; gap: 6px; }
+.fv-rxn-pictures img {
+  width: 148px;
+  max-width: 100%;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rxn-ink) 6%, var(--rxn-slab));
 }
 
 /* ── the emoji row, laid inside the message's pill ───────────────────── */
@@ -481,8 +500,7 @@ const CSS = /* css */ `
 .fv-rxn[data-still="true"] .fv-rxn-bits b { animation: none; }
 
 @media (max-width: 640px) {
-  .fv-rxn-actions,
-  .fv-rxn-actions[data-side="left"] {
+  .fv-rxn-actions {
     left: auto;
     right: 0;
     top: auto;
@@ -490,6 +508,11 @@ const CSS = /* css */ `
     flex-direction: row;
     padding: 0 0 8px;
     transform: translateY(4px);
+  }
+  .fv-rxn-actions[data-side="left"] {
+    left: 0;
+    right: auto;
+    flex-direction: row-reverse;
   }
   .fv-rxn-msg-row { padding-top: 36px; }
   .fv-rxn-msg:hover .fv-rxn-actions,

@@ -16,7 +16,8 @@ export { TextStream } from './blocks/text-stream'
 export { CardDeck } from './blocks/cards'
 export { CopyField } from './blocks/copy-field'
 export { GalleryGrid, MusicPlayer, VideoPlayer } from './blocks/gallery'
-export { SearchField, CheckboxGroup, ButtonGroup } from './blocks/forms'
+export { SearchField, CheckboxGroup, ButtonGroup, ActionButton } from './blocks/forms'
+export { MasonryGrid, SkeletonGrid, PillGroup, ChatMessage, SafeImage, DialogFooter } from './blocks/layout'
 export { Liquid, LiquidItem } from './blocks/gooey'
 export { InputField } from './blocks/inputs'
 export { ExpressiveSlider } from './blocks/sliders'
@@ -24,6 +25,7 @@ export { NavigationBar } from './blocks/navigation'
 export { ThinkingOrb } from './blocks/orbs'
 export { ResizablePanels } from './blocks/panels'
 export { MessageActions } from './blocks/message-actions'
+export { MessageComposer, MessageInbox, MessageSettings, MessageThread } from './blocks/messages'
 export { ToastStack } from './blocks/toast-stack'
 export { ThemeReveal } from './blocks/theme-reveal'
 export { Loading, CloudLoading, BreathingRing } from './blocks/loading'
@@ -54,11 +56,24 @@ export type {
   VideoPlayerProps,
 } from './blocks/gallery'
 export type {
+  ActionButtonProps,
+  ActionButtonSize,
+  ActionButtonVariant,
   ButtonGroupProps,
   CheckboxGroupOption,
   CheckboxGroupProps,
   SearchFieldProps,
 } from './blocks/forms'
+export type {
+  LayoutAlign,
+  MasonryGridProps,
+  SkeletonGridProps,
+  PillGroupProps,
+  ChatRole,
+  ChatMessageProps,
+  SafeImageProps,
+  DialogFooterProps,
+} from './blocks/layout'
 export type {
   DissolveOptions,
   EvolveOptions,
@@ -120,6 +135,22 @@ export type {
   ReactionSetName,
 } from './blocks/message-actions'
 export type {
+  InboxConversation,
+  MessageComposerProps,
+  MessageDraft,
+  MessageImage,
+  MessageInboxProps,
+  MessagePermission,
+  MessagePermissionOption,
+  MessagePerson,
+  MessageSettingsProps,
+  MessageSettingsValue,
+  MessageThreadProps,
+  MessagesPalette,
+  NotificationChannel,
+  ThreadMessage,
+} from './blocks/messages'
+export type {
   ToastKind,
   ToastStackAction,
   ToastStackDismiss,
@@ -153,10 +184,12 @@ export * as cards from './blocks/cards'
 export * as copyField from './blocks/copy-field'
 export * as gallery from './blocks/gallery'
 export * as forms from './blocks/forms'
+export * as layout from './blocks/layout'
 export * as gooey from './blocks/gooey'
 export * as inputs from './blocks/inputs'
 export * as navigation from './blocks/navigation'
 export * as messageActions from './blocks/message-actions'
+export * as messages from './blocks/messages'
 export * as orbs from './blocks/orbs'
 export * as panels from './blocks/panels'
 export * as sliders from './blocks/sliders'

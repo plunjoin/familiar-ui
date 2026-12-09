@@ -54,6 +54,127 @@ const CSS = /* css */ `
 .fv-field-actions[data-align='end'] { justify-content: flex-end; }
 .fv-field-actions[data-align='stretch'] > * { flex: 1 1 0; }
 
+/* ══ Action button ══════════════════════════════════════════════════════
+   The icon and the label share one centre line. A host that draws its own
+   icon beside its own label cannot promise this: without an explicit
+   flex row the icon sits on the text baseline and drops below the words.
+   The button owns the row so the two can never disagree. */
+.fv-action {
+  --fv-action-ink: var(--fv-button-ink, var(--ink, #1e1c19));
+  --fv-action-muted: var(--fv-button-muted, var(--muted, #7f7a70));
+  --fv-action-line: var(--fv-button-line, var(--line, #e4dfd6));
+  --fv-action-surface: var(--fv-button-surface, var(--surface, #ffffff));
+  --fv-action-soft: var(--fv-button-soft, var(--soft, #f2efe9));
+  --fv-action-accent: var(--fv-button-accent, var(--accent, #1e1c19));
+  --fv-action-on-accent: var(--fv-button-on-accent, var(--on-accent, #ffffff));
+  --fv-action-radius: var(--fv-button-radius, var(--radius-sm, 12px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--fv-action-radius);
+  background: transparent;
+  color: var(--fv-action-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.fv-action-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.fv-action-icon > svg { width: 15px; height: 15px; }
+.fv-action-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.fv-action:focus-visible {
+  outline: 2px solid var(--fv-action-ink);
+  outline-offset: 2px;
+}
+.fv-action:disabled,
+.fv-action[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fv-action--primary {
+  background: var(--fv-action-accent);
+  color: var(--fv-action-on-accent);
+}
+.fv-action--primary:hover:not(:disabled):not([aria-disabled='true']) {
+  filter: brightness(0.92);
+}
+
+.fv-action--outline {
+  background: var(--fv-action-surface);
+  color: var(--fv-action-ink);
+  border-color: var(--fv-action-line);
+}
+.fv-action--outline:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--fv-action-ink);
+}
+
+.fv-action--ghost {
+  background: transparent;
+  color: var(--fv-action-ink);
+  border-color: transparent;
+}
+.fv-action--ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--fv-action-soft);
+}
+
+.fv-action--text {
+  background: transparent;
+  color: var(--fv-action-muted);
+  border-color: transparent;
+  padding: 0 10px;
+}
+.fv-action--text:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--fv-action-ink);
+  background: var(--fv-action-soft);
+}
+
+.fv-action--danger {
+  background: transparent;
+  color: var(--color-danger, #d93657);
+  border-color: transparent;
+}
+.fv-action--danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background: color-mix(in srgb, var(--color-danger, #d93657) 12%, transparent);
+}
+
+.fv-action--small {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+.fv-action--small .fv-action-icon > svg { width: 14px; height: 14px; }
+
+.fv-action[data-active] {
+  background: var(--fv-action-accent);
+  color: var(--fv-action-on-accent);
+  border-color: var(--fv-action-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-action { transition: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fv-field-search { transition: none; }
   .fv-field-search-loading svg { animation: none; }

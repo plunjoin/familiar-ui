@@ -7,9 +7,11 @@ import { gallery } from './catalog/gallery'
 import { imageStudio } from './catalog/image-studio'
 import { inputField } from './catalog/input-field'
 import { formControls } from './catalog/forms'
+import { layout } from './catalog/layout'
 import { liquidGooey } from './catalog/liquid-gooey'
 import { liquidMetal } from './catalog/liquid-metal'
 import { messageActions } from './catalog/message-actions'
+import { messages } from './catalog/messages'
 import { navigationBar } from './catalog/navigation-bar'
 import { resizablePanels } from './catalog/resizable-panels'
 import { themeReveal } from './catalog/theme-reveal'
@@ -36,7 +38,9 @@ export const registry: ComponentMeta[] = [
   expressiveSlider,
   inputField,
   formControls,
+  layout,
   messageActions,
+  messages,
   resizablePanels,
   toastStack,
   themeReveal,

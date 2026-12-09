@@ -66,6 +66,12 @@ export interface MessageActionsProps {
   palette?: MessageActionsPalette
   /** Accessible name of the message actions group. Default "Message actions". */
   ariaLabel?: string
+  /** Which edge the message sits on. `end` mirrors the hover actions and the
+   *  reaction chips onto the inner side. Default `start`. */
+  align?: 'start' | 'end'
+  /** Pictures shown as the message when `message` is empty, so a picture-only
+   *  message still carries the hover actions, menu and reaction picker. */
+  images?: { url: string; alt?: string }[]
 }
 
 /** One entry of the customizable right-click menu. */

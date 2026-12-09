@@ -97,6 +97,15 @@ const clipId = `mark-clip-${useId()}`
       <circle cx="168" cy="60" r="5" :fill="accent" opacity=".95" />
       <path d="M110 74Q150 64 166 82" fill="none" :stroke="accent" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="2 3" />
     </g>
+    <g v-else-if="kind === 'messages'">
+      <rect x="48" y="40" width="86" height="22" rx="11" fill="#24262c" :stroke="accent" stroke-opacity=".4" />
+      <rect x="60" y="49" width="52" height="4" rx="2" :fill="accent" opacity=".5" />
+      <rect x="106" y="72" width="86" height="22" rx="11" :fill="accent" fill-opacity=".85" />
+      <rect x="118" y="81" width="52" height="4" rx="2" fill="#15171a" opacity=".55" />
+      <rect x="48" y="104" width="144" height="26" rx="13" fill="#1c1e24" :stroke="accent" stroke-opacity=".45" />
+      <rect x="60" y="115" width="70" height="4" rx="2" :fill="accent" opacity=".35" />
+      <circle cx="176" cy="117" r="7" :fill="accent" opacity=".9" />
+    </g>
     <g v-else-if="kind === 'panels'">
       <rect x="44" y="42" width="152" height="76" rx="10" fill="#14161b" :stroke="accent" stroke-opacity=".5" />
       <g :fill="accent">
@@ -245,6 +254,30 @@ const clipId = `mark-clip-${useId()}`
       <rect x="148" y="54" width="40" height="32" rx="5" :fill="accent" fill-opacity=".78" />
       <path d="M148 98h28M148 106h18" :stroke="accent" stroke-width="2.4" stroke-linecap="round" opacity=".75" />
       <path d="M130 68l10-10M133 58h7v7" fill="none" :stroke="accent" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".65" />
+    </g>
+    <g v-else-if="kind === 'layout'">
+      <g fill="#1a1c22" :stroke="accent" stroke-opacity=".4">
+        <rect x="44" y="34" width="38" height="48" rx="7" />
+        <rect x="44" y="88" width="38" height="34" rx="7" />
+        <rect x="90" y="34" width="38" height="34" rx="7" />
+        <rect x="90" y="74" width="38" height="48" rx="7" />
+      </g>
+      <g :fill="accent">
+        <rect x="51" y="42" width="24" height="3.5" rx="1.75" opacity=".72" />
+        <rect x="51" y="96" width="24" height="3.5" rx="1.75" opacity=".5" />
+        <rect x="97" y="42" width="24" height="3.5" rx="1.75" opacity=".62" />
+        <rect x="97" y="82" width="24" height="3.5" rx="1.75" opacity=".44" />
+      </g>
+      <rect x="138" y="34" width="56" height="44" rx="9" fill="#1a1c22" :stroke="accent" stroke-opacity=".7" stroke-width="1.4" />
+      <g :fill="accent" opacity=".85">
+        <rect x="146" y="42" width="16" height="12" rx="4" />
+        <rect x="168" y="42" width="18" height="12" rx="4" opacity=".55" />
+      </g>
+      <path d="M146 64h40" :stroke="accent" stroke-width="2.4" stroke-linecap="round" opacity=".7" />
+      <rect x="138" y="86" width="56" height="36" rx="9" fill="#1a1c22" :stroke="accent" stroke-opacity=".7" stroke-width="1.4" />
+      <rect x="146" y="94" width="22" height="8" rx="4" :fill="accent" opacity=".78" />
+      <rect x="174" y="94" width="12" height="8" rx="4" :fill="accent" opacity=".35" />
+      <path d="M138 100h-6M200 100h6" :stroke="accent" stroke-width="2.2" stroke-linecap="round" opacity=".55" />
     </g>
     <g v-else>
       <rect x="62" y="35" width="116" height="90" rx="8" fill="#101216" :stroke="accent" stroke-opacity=".55" />

@@ -27,6 +27,7 @@ import {
   type CSSProperties,
   type PropType,
 } from 'vue'
+import MessageDeck from '../messages/MessageDeck.vue'
 import ReactionGlyph from './ReactionGlyph.vue'
 import { MoreIcon, ReplyIcon, SmilePlusIcon } from './icons'
 import { REACTION_SETS } from './sets'
@@ -66,6 +67,11 @@ const props = defineProps({
   palette: { type: Object as PropType<MessageActionsPalette> },
   /** Accessible name of the message actions group. */
   ariaLabel: { type: String, default: 'Message actions' },
+  /** Which edge the message sits on. `end` mirrors the actions and chips. */
+  align: { type: String as PropType<'start' | 'end'>, default: 'start' },
+  /** Pictures shown as the message when there are no words, so a picture-only
+   *  message still carries the hover actions, menu and reaction picker. */
+  images: { type: Array as PropType<{ url: string; alt?: string }[]> },
 })
 
 const emit = defineEmits<{
@@ -95,7 +101,7 @@ const quickActions = computed<MessageQuickAction[]>(() => props.quickActions ?? 
 /* Keep the quick actions alive briefly after the pointer leaves the message,
  * so the gap between the message and the buttons is forgiving. */
 const actionsVisible = ref(false)
-const actionsSide = ref<'right' | 'left'>('right')
+const actionsSide = ref<'right' | 'left'>(props.align === 'end' ? 'left' : 'right')
 let actionsTimer = 0
 
 /* Beside a right-aligned chat bubble there may be no room to the right.
@@ -103,16 +109,22 @@ let actionsTimer = 0
 function updateActionsSide() {
   const root = rootEl.value
   const row = root?.querySelector('.fv-rxn-msg-row')
+  const bubble = root?.querySelector('.fv-rxn-morph')
   const actions = root?.querySelector('.fv-rxn-actions') as HTMLElement | null
-  if (!root || !row || !actions || typeof window === 'undefined') return
-  const clipper = (root.closest('.chat-log, .demo-shell, .lab-stage') ?? root.parentElement)?.getBoundingClientRect()
+  if (!root || !row || !bubble || !actions || typeof window === 'undefined') return
+  /* A message pinned to one edge of a conversation prefers the open side:
+     the reader's own bubble puts its actions on the left, the other person's
+     on the right. Only a wall closer than the buttons overrides that.
+     Measure from the bubble itself: the row stretches to the far edge of a
+     right-aligned message, so its left edge is not where the bubble starts. */
+  const preferred: 'right' | 'left' = props.align === 'end' ? 'left' : 'right'
+  const clipper = (root.closest('.chat-log, .demo-shell, .lab-stage, .fv-msg-log') ?? root.parentElement)?.getBoundingClientRect()
   const left = Math.max(0, clipper?.left ?? 0)
   const right = Math.min(window.innerWidth, clipper?.right ?? window.innerWidth)
-  const box = row.getBoundingClientRect()
+  const box = bubble.getBoundingClientRect()
   const needed = actions.offsetWidth + 2
-  const spaceRight = right - box.right
-  const spaceLeft = box.left - left
-  actionsSide.value = spaceRight >= needed ? 'right' : spaceLeft >= needed ? 'left' : (spaceRight >= spaceLeft ? 'right' : 'left')
+  const room = preferred === 'right' ? right - box.right : box.left - left
+  actionsSide.value = room >= needed ? preferred : (preferred === 'right' ? 'left' : 'right')
 }
 
 function revealActions() {
@@ -730,6 +742,7 @@ function onAddClick() {
     ref="rootEl"
     class="fv-rxn"
     :data-theme="theme"
+    :data-align="align === 'end' ? 'end' : 'start'"
     :data-still="still ? 'true' : undefined"
     :data-picker="open ? 'true' : undefined"
     :style="rootStyle"
@@ -752,10 +765,14 @@ function onAddClick() {
           <span
             ref="textEl"
             class="fv-rxn-text"
-            :class="{ 'is-hidden': open }"
+            :class="{ 'is-hidden': open, 'is-pictures': !message && images?.length, 'is-deck': !message && (images?.length || 0) > 1 }"
             :aria-hidden="open || undefined"
           >
-            {{ message }}
+            <template v-if="message">{{ message }}</template>
+            <MessageDeck v-else-if="(images?.length || 0) > 1" :images="images" />
+            <span v-else-if="images?.length" class="fv-rxn-pictures">
+              <img v-for="(image, index) in images" :key="index" :src="image.url" :alt="image.alt || ''" />
+            </span>
           </span>
           <div
             v-if="open"

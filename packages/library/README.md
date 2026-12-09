@@ -52,6 +52,7 @@ import { BotAvatar } from 'familiar-vue/bots'
 | `familiar-vue/jelly` | `JellySurface` |
 | `familiar-vue/loading` | `Loading`, `BreathingRing`, `CloudLoading` |
 | `familiar-vue/message-actions` | `MessageActions` |
+| `familiar-vue/messages` | `MessageThread`, `MessageComposer`, `MessageInbox`, `MessageSettings` |
 | `familiar-vue/metal` | `MetalFx`, `MetalText`, `MetalBadge` |
 | `familiar-vue/navigation` | `NavigationBar` |
 | `familiar-vue/orbs` | `ThinkingOrb` |
@@ -130,7 +131,7 @@ import { ThemeReveal } from 'familiar-vue/theme-reveal'
 
 `ThemeReveal` swaps a surface's palette inside a circle clipped to the surface's own snapshot, so the page around it never repaints. `origin` picks the pointer, centre or a corner; `direction` grows the incoming theme in or pulls the outgoing one out; `duration` and `easing` shape the circle. Bind `v-model:theme` to the current theme and write your palettes with `[data-theme]`; with reduced motion or no View Transitions, the swap is instant.
 
-`vue` is a required peer dependency. `three` and `@paper-design/shaders` are optional peers: install them only if you import the image, jelly or metal family. The bots, cards, gallery, gooey, inputs, message-actions, navigation, orbs, panels, sliders, theme-reveal and toast-stack families have no runtime dependency beyond Vue.
+`vue` is a required peer dependency. `three` and `@paper-design/shaders` are optional peers: install them only if you import the image, jelly or metal family. The bots, cards, gallery, gooey, inputs, message-actions, messages, navigation, orbs, panels, sliders, theme-reveal and toast-stack families have no runtime dependency beyond Vue.
 
 ## License and attribution
 

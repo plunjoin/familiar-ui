@@ -58,7 +58,7 @@ function preview(item: InboxConversation): string {
       :aria-current="item.with.id === active || item.id === active ? 'true' : undefined"
       @click="emit('select', item.with.id || item.id)"
     >
-      <MessageAvatar :name="item.with.name" :avatar="item.with.avatar" :size="36" />
+      <slot name="avatar" :person="item.with"><MessageAvatar :name="item.with.name" :avatar="item.with.avatar" :size="36" /></slot>
       <span class="fv-msg-conv-text">
         <strong>{{ item.with.name }}</strong>
         <small>{{ preview(item) }}</small>

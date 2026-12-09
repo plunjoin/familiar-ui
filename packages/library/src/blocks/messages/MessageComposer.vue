@@ -36,12 +36,15 @@ const props = defineProps({
   /** The message being answered. Shown as a quote the reader can dismiss. */
   replyTo: { type: String, default: '' },
   replyClearLabel: { type: String, default: 'Remove reply' },
+  replyLocateLabel: { type: String, default: 'Show the message this answers' },
   palette: { type: Object as () => MessagesPalette | undefined, default: undefined },
 })
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
   'update:replyTo': [value: string]
+  /** The reader clicked the quote, asking to jump back to that message. */
+  replyLocate: []
   submit: [draft: MessageDraft]
 }>()
 
@@ -105,6 +108,30 @@ function addFiles(list: FileList | null) {
   if (file.value) file.value.value = ''
 }
 
+/** A pasted picture joins the same row as one chosen from the file picker.
+ *  Pasting is its own way in, so it does not depend on the upload button being
+ *  offered. The server still decides whether the picture may be sent. */
+function onPaste(event: ClipboardEvent) {
+  if (props.disabled) return
+  const items = event.clipboardData?.items
+  if (!items) return
+  const pictures: File[] = []
+  for (const item of Array.from(items)) {
+    if (item.kind === 'file' && item.type.startsWith('image/')) {
+      const picture = item.getAsFile()
+      if (picture) pictures.push(picture)
+    }
+  }
+  if (!pictures.length) return
+  event.preventDefault()
+  const room = Math.max(0, props.maxImages - images.value.length)
+  const next = [...images.value]
+  for (const picture of pictures.slice(0, room)) {
+    next.push({ url: URL.createObjectURL(picture), alt: picture.name || 'image' })
+  }
+  images.value = next
+}
+
 function removeImage(index: number) {
   const removed = images.value[index]
   if (removed?.url.startsWith('blob:')) URL.revokeObjectURL(removed.url)
@@ -136,9 +163,9 @@ defineExpose({ clear, images })
 
 <template>
   <form class="fv-msg fv-msg-compose" :data-theme="theme" :style="paletteStyle" @submit.prevent="submit">
-    <div v-if="replyTo" class="fv-msg-reply">
+    <div v-if="replyTo" class="fv-msg-reply is-linked" role="button" tabindex="0" :aria-label="replyLocateLabel" @click="emit('replyLocate')" @keydown.enter.prevent="emit('replyLocate')">
       <span>{{ replyTo }}</span>
-      <button type="button" :aria-label="replyClearLabel" @click="emit('update:replyTo', '')"><CloseIcon /></button>
+      <button type="button" :aria-label="replyClearLabel" @click.stop="emit('update:replyTo', '')"><CloseIcon /></button>
     </div>
     <div v-if="emojiOpen" class="fv-msg-emoji" role="listbox" :aria-label="ariaLabel">
       <button v-for="item in emoji" :key="item.emoji" type="button" role="option" :aria-label="item.label" :title="item.label" @click="insertEmoji(item.emoji)">{{ item.emoji }}</button>
@@ -160,6 +187,7 @@ defineExpose({ clear, images })
         rows="1"
         @input="write(($event.target as HTMLTextAreaElement).value); grow()"
         @keydown.enter.exact.prevent="submit"
+        @paste="onPaste"
       />
       <div class="fv-msg-tools">
         <button v-if="allowImages" type="button" class="fv-msg-tool" :disabled="disabled || images.length >= maxImages" aria-label="Add image" @click="file?.click()"><ImageIcon /></button>

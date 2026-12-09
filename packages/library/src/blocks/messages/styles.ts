@@ -34,7 +34,7 @@ const CSS = /* css */ `
 .fv-msg :focus-visible { outline: 2px solid var(--msg-accent); outline-offset: 2px; }
 
 /* ── the thread ───────────────────────────────────────────────────── */
-.fv-msg-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.fv-msg-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; }
 .fv-msg-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--msg-line); }
 .fv-msg-head a { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .fv-msg-head a:hover .fv-msg-name { text-decoration: underline; text-underline-offset: 3px; }
@@ -65,7 +65,7 @@ const CSS = /* css */ `
 .fv-msg-row:not(.is-mine) .fv-rxn { --rxn-slab: var(--msg-soft); }
 
 /* ── the composer ────────────────────────────────────────────────── */
-.fv-msg-compose { position: relative; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.fv-msg-compose { position: relative; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; flex-shrink: 0; }
 .fv-msg-reply {
   display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 12px;
   border-left: 2px solid var(--msg-accent); border-radius: 8px; background: var(--msg-soft);
@@ -81,10 +81,16 @@ const CSS = /* css */ `
 .fv-msg-reply button:hover { background: var(--msg-slab); color: var(--msg-ink); }
 .fv-msg-quote {
   display: block; max-width: 100%; margin-bottom: 4px; padding: 4px 10px;
-  border-left: 2px solid var(--msg-line); color: var(--msg-mute); font-size: 12px; line-height: 1.45;
+  border: 0; border-left: 2px solid var(--msg-line); border-radius: 0; background: transparent;
+  color: var(--msg-mute); font-size: 12px; line-height: 1.45; text-align: left; opacity: 1;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+button.fv-msg-quote { cursor: pointer; }
+button.fv-msg-quote:hover { color: var(--msg-ink); }
 .fv-msg-row.is-mine .fv-msg-quote { align-self: flex-end; border-left: 0; border-right: 2px solid var(--msg-line); }
+.fv-msg-row.is-located .fv-rxn { box-shadow: 0 0 0 2px var(--msg-accent); }
+.fv-msg-reply.is-linked { cursor: pointer; }
+.fv-msg-reply.is-linked:hover span { color: var(--msg-ink); }
 /* The card deck's own sheet is not loaded by every host, so the swipe pile
    is restated here and scaled to fit a bubble. 400×350 at 0.525 is 210×184. */
 .fv-msg-deck { position: relative; width: 210px; height: 184px; flex: none; }

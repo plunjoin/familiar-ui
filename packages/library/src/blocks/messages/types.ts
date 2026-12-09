@@ -38,6 +38,8 @@ export interface ThreadMessage {
   images?: MessageImage[]
   /** A short quote of the message this one answers. Shown above the bubble. */
   replyTo?: string
+  /** Id of the message that quote was taken from, so it can be jumped to. */
+  replyToId?: string
   /** Written by the reader, so the bubble sits on their side. */
   mine?: boolean
   /** Unix milliseconds, shown under the bubble. */
@@ -99,6 +101,8 @@ export interface MessageComposerProps {
   replyTo?: string
   /** Accessible name of the button that drops the quote. */
   replyClearLabel?: string
+  /** Accessible name of the quote, when clicking it jumps back to the message. */
+  replyLocateLabel?: string
   /** Colors. */
   palette?: MessagesPalette
 }
@@ -128,6 +132,8 @@ export interface MessageThreadProps {
   palette?: MessagesPalette
   /** Accessible name of the thread. Default "Conversation". */
   ariaLabel?: string
+  /** Accessible name of a quote that points back at its message. */
+  replyLocateLabel?: string
 }
 
 /** One conversation as it appears in an inbox. */

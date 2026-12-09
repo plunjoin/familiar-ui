@@ -7,7 +7,7 @@
  * the right. The thread only reports what happened: which message, and
  * which action or reaction.
  */
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { MessageActions } from '../message-actions'
 import MessageAvatar from './MessageAvatar.vue'
 import MessageDeck from './MessageDeck.vue'
@@ -39,6 +39,7 @@ const props = defineProps({
   formatTime: { type: Function as unknown as () => ((createdAt: number) => string) | undefined, default: undefined },
   palette: { type: Object as () => MessagesPalette | undefined, default: undefined },
   ariaLabel: { type: String, default: 'Conversation' },
+  replyLocateLabel: { type: String, default: 'Show the message this answers' },
 })
 
 const emit = defineEmits<{
@@ -48,6 +49,9 @@ const emit = defineEmits<{
 }>()
 
 const theme = usePageTheme()
+const log = ref<HTMLOListElement | null>(null)
+const located = ref('')
+let locatedTimer = 0
 
 const paletteStyle = computed(() => {
   const palette = props.palette
@@ -59,6 +63,31 @@ const paletteStyle = computed(() => {
     '--msg-accent-ink': palette.accentInk,
   }
 })
+
+/** Bring the quoted message into view and mark it, so the jump is visible. */
+function locate(id: string | undefined) {
+  if (!id || !log.value) return
+  // Message ids start with a digit, and CSS.escape rewrites that into a
+  // selector that matches nothing, so compare the attribute as text instead.
+  const row = Array.from(log.value.children).find((item) => item instanceof HTMLElement && item.dataset.id === id)
+  if (!(row instanceof HTMLElement)) return
+  row.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  located.value = id
+  window.clearTimeout(locatedTimer)
+  locatedTimer = window.setTimeout(() => {
+    if (located.value === id) located.value = ''
+  }, 1600)
+}
+
+/** Land on the newest message once the thread has been painted. */
+function revealLatest() {
+  nextTick(() => {
+    const last = log.value?.lastElementChild
+    if (last instanceof HTMLElement) last.scrollIntoView({ block: 'end' })
+  })
+}
+
+defineExpose({ locate, revealLatest })
 
 function time(createdAt: number | undefined): string {
   if (!createdAt) return ''
@@ -75,21 +104,23 @@ function time(createdAt: number | undefined): string {
   <section class="fv-msg fv-msg-thread" :data-theme="theme" :style="paletteStyle" :aria-label="ariaLabel">
     <header v-if="person" class="fv-msg-head">
       <a v-if="personHref" :href="personHref">
-        <MessageAvatar :name="person.name" :avatar="person.avatar" :size="28" />
+        <slot name="person" :person="person"><MessageAvatar :name="person.name" :avatar="person.avatar" :size="28" /></slot>
         <strong class="fv-msg-name">{{ person.name }}</strong>
       </a>
       <template v-else>
-        <MessageAvatar :name="person.name" :avatar="person.avatar" :size="28" />
+        <slot name="person" :person="person"><MessageAvatar :name="person.name" :avatar="person.avatar" :size="28" /></slot>
         <strong class="fv-msg-name">{{ person.name }}</strong>
       </template>
     </header>
     <p v-if="error" class="fv-msg-error" role="alert">{{ error }}</p>
     <p v-if="!messages.length" class="fv-msg-empty">{{ emptyLabel }}</p>
-    <ol v-else class="fv-msg-log">
-      <li v-for="message in messages" :key="message.id" class="fv-msg-row" :class="{ 'is-mine': message.mine }">
-        <MessageAvatar v-if="!message.mine && person" :name="person.name" :avatar="person.avatar" :size="28" />
+    <ol v-else ref="log" class="fv-msg-log">
+      <li v-for="message in messages" :key="message.id" class="fv-msg-row" :data-id="message.id" :class="{ 'is-mine': message.mine, 'is-located': located === message.id }">
+        <slot name="avatar" :person="person" :message="message">
+          <MessageAvatar v-if="!message.mine && person" :name="person.name" :avatar="person.avatar" :size="28" />
+        </slot>
         <div class="fv-msg-bubble">
-          <span v-if="message.replyTo" class="fv-msg-quote">{{ message.replyTo }}</span>
+          <component :is="message.replyToId ? 'button' : 'span'" v-if="message.replyTo" class="fv-msg-quote" :type="message.replyToId ? 'button' : undefined" :aria-label="message.replyToId ? replyLocateLabel : undefined" @click="locate(message.replyToId)">{{ message.replyTo }}</component>
           <MessageDeck v-if="message.body && (message.images?.length || 0) > 1" :images="message.images" />
           <span v-else-if="message.body && message.images?.length" class="fv-msg-pictures">
             <img v-for="(image, index) in message.images" :key="index" :src="image.url" :alt="image.alt || ''" />
